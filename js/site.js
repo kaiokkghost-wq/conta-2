@@ -72,7 +72,7 @@ const route = first => {
     if (first) go(); else { swap(go); }
     if (!first) setTimeout(() => $('#view-project h1')?.focus({ preventScroll: true }), 300);
   } else if (view !== 'home') {
-    swap(() => { pv.hidden = true; home.hidden = false; document.title = 'Southlit studio'; view = 'home'; jump(); });
+    swap(() => { pv.hidden = true; home.hidden = false; document.title = 'Southlit | Design studio for small business in Australia'; view = 'home'; jump(); });
   } else if (first && h) requestAnimationFrame(jump);
   bar();
 };
