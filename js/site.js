@@ -45,6 +45,15 @@ $('#f-pack').innerHTML = S.packages.map(p => `<option value="${p.id}">${p.name},
 $('#f-pack').value = 'other';
 document.addEventListener('click', e => { const a = e.target.closest('[data-pack]'); if (a) { $('#f-pack').value = a.dataset.pack; showForm(); setTimeout(() => $('#f-name').focus({ preventScroll: true }), 500); } });
 
+/* payment: each button opens Stripe's own page. No card details ever touch this site */
+const PAY = (S.pay || []).filter(p => /^https:\/\/buy\.stripe\.com\/[\w\/?=&-]+$/.test(p.link));
+if (PAY.length) {
+  $('#pay-list').innerHTML = PAY.map(p => `<li><div><h3>${p.name}</h3><p>${p.note}</p></div><b>${p.price}</b><a class="btn" href="${p.link}" target="_blank" rel="noopener" aria-label="Pay ${p.price} for ${p.name}">Pay ${p.price}</a></li>`).join('');
+  $('#pay').hidden = false;
+  const q = S.faq.find(f => f[0] === 'How do payments work?');
+  if (q) q[1] = 'We agree on the work first, then you pay by card on Stripe’s secure page. Kickstart is paid up front. Monthly is paid at the start of each month until you cancel. Launch is half to start and half before handover. We never see or store your card details.';
+}
+
 /* questions */
 $('#faq').innerHTML = S.faq.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${q}<i></i></summary><p>${a}</p></details>`).join('');
 

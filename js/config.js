@@ -2,6 +2,14 @@
 window.SITE = {
   email: 'kaioeduesteraustria@gmail.com',
   formService: 'formsubmit',            // Sends the form straight to the email above. Set to '' to go back to the visitor's own email app.
+  // Paste your Stripe payment links here. They start with https://buy.stripe.com/ and are safe to make public.
+  // The payment section shows by itself as soon as one link is filled in. Never put card or bank details in this file.
+  pay: [
+    { name: 'Kickstart', price: 'A$150', note: 'Paid once', link: '' },
+    { name: 'Monthly', price: 'A$220', note: 'Every month, cancel any time', link: '' },
+    { name: 'Launch, first half', price: 'A$345', note: 'To start the project', link: '' },
+    { name: 'Launch, second half', price: 'A$345', note: 'Before handover', link: '' }
+  ],
   packages: [
     { id: 'kickstart', name: 'Kickstart', price: 'A$150', unit: 'once', lead: 'A matching set to restart a tired page.',
       items: ['6 Instagram posts', '3 stories', 'Profile image', '1 round of changes', 'Ready 5 working days after your photos arrive'] },
