@@ -137,11 +137,11 @@ route(true);
 
 /* anonymous visit count: once per browser per day. Open the site with ?me=1 to leave your own browser out. */
 try {
-  const day = new Date().toISOString().slice(0, 10);
+  const day = new Date().toLocaleDateString('en-CA', { timeZone: 'Australia/Brisbane' });
   if (new URLSearchParams(location.search).get('me') === '1') localStorage.setItem('southlit-me', '1');
   if (location.hostname.endsWith('github.io') && !localStorage.getItem('southlit-me') && localStorage.getItem('southlit-day') !== day) {
     localStorage.setItem('southlit-day', day);
-    fetch('https://abacus.jasoncameron.dev/hit/southlit-kaio/visits').catch(() => {});
+    ['visits', 'day-' + day].forEach(k => fetch('https://abacus.jasoncameron.dev/hit/southlit-kaio/' + k).catch(() => {}));
   }
 } catch (e) {}
 }
