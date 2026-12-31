@@ -134,4 +134,14 @@ const hot = window.claude?.hot, ids = ['f-name', 'f-biz', 'f-mail', 'f-tel', 'f-
 hot?.snapshot?.(() => Object.fromEntries(ids.map(i => [i, $('#' + i).value])));
 hot?.ready?.(d => ids.forEach(i => { if (d?.[i]) $('#' + i).value = d[i]; }));
 route(true);
+
+/* anonymous visit count: once per browser per day. Open the site with ?me=1 to leave your own browser out. */
+try {
+  const day = new Date().toISOString().slice(0, 10);
+  if (new URLSearchParams(location.search).get('me') === '1') localStorage.setItem('southlit-me', '1');
+  if (location.hostname.endsWith('github.io') && !localStorage.getItem('southlit-me') && localStorage.getItem('southlit-day') !== day) {
+    localStorage.setItem('southlit-day', day);
+    fetch('https://abacus.jasoncameron.dev/hit/southlit-kaio/visits').catch(() => {});
+  }
+} catch (e) {}
 }
