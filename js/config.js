@@ -1,6 +1,6 @@
 // Everything you are likely to change lives here.
 window.SITE = {
-  email: 'kaioeduesteraustria@gmail.com',
+  email: 'kaioeduesteraustralia@gmail.com',
   formService: 'formsubmit',            // Sends the form straight to the email above. Set to '' to go back to the visitor's own email app.
   // Paste your payment links here: Stripe (https://buy.stripe.com/...) or PayPal (https://paypal.me/... or https://www.paypal.com/ncp/payment/...).
   // These links are safe to make public.
