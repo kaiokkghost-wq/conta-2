@@ -1,6 +1,6 @@
 // Everything you are likely to change lives here.
 window.SITE = {
-  email: 'hello@southlit.example',      // TODO: your real address
+  email: 'kaioeduesteraustria@gmail.com',
   formEndpoint: '',                     // Optional. Paste a free form endpoint (Formspree, Web3Forms, your own) to send without an email app.
   packages: [
     { id: 'kickstart', name: 'Kickstart', price: 'A$150', unit: 'once', lead: 'A matching set to restart a tired page.',
