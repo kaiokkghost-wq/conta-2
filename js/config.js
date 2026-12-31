@@ -2,7 +2,8 @@
 window.SITE = {
   email: 'kaioeduesteraustria@gmail.com',
   formService: 'formsubmit',            // Sends the form straight to the email above. Set to '' to go back to the visitor's own email app.
-  // Paste your Stripe payment links here. They start with https://buy.stripe.com/ and are safe to make public.
+  // Paste your payment links here: Stripe (https://buy.stripe.com/...) or PayPal (https://paypal.me/... or https://www.paypal.com/ncp/payment/...).
+  // These links are safe to make public.
   // The payment section shows by itself as soon as one link is filled in. Never put card or bank details in this file.
   pay: [
     { name: 'Kickstart', price: 'A$150', note: 'Paid once', link: '' },
