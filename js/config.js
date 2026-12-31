@@ -1,7 +1,7 @@
 // Everything you are likely to change lives here.
 window.SITE = {
   email: 'kaioeduesteraustria@gmail.com',
-  formEndpoint: '',                     // Optional. Paste a free form endpoint (Formspree, Web3Forms, your own) to send without an email app.
+  formService: 'formsubmit',            // Sends the form straight to the email above. Set to '' to go back to the visitor's own email app.
   packages: [
     { id: 'kickstart', name: 'Kickstart', price: 'A$150', unit: 'once', lead: 'A matching set to restart a tired page.',
       items: ['6 Instagram posts', '3 stories', 'Profile image', '1 round of changes', 'Ready 5 working days after your photos arrive'] },

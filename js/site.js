@@ -92,8 +92,9 @@ const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersectin
 $$('#view-home section[id]').forEach(s => spy.observe(s));
 
 /* contact form */
+const ENDPOINT = S.formService === 'formsubmit' ? 'https://formsubmit.co/ajax/' + S.email : '';
 $('#direct').textContent = S.email; $('#direct').href = 'mailto:' + S.email;
-$('#f-send').textContent = S.formEndpoint ? 'Send message' : 'Prepare my message';
+$('#f-send').textContent = ENDPOINT ? 'Send message' : 'Prepare my message';
 const RULES = {
   'f-name': v => v.trim().length < 2 && 'Enter your name.',
   'f-biz': v => v.trim().length < 2 && 'Enter your business name.',
@@ -115,11 +116,12 @@ form.addEventListener('submit', async e => {
   const body = `Name: ${d.name}\nBusiness: ${d.business}\nEmail: ${d.email}\n${d.phone ? `Phone: ${d.phone}\n` : ''}Interested in: ${pack}\n\n${d.message}`;
   const subject = `New project: ${d.business}`;
   $('#ready-mail').href = `mailto:${S.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  if (S.formEndpoint) {
+  if (ENDPOINT) {
     const b = $('#f-send'); b.disabled = true; b.textContent = 'Sending…';
     try {
-      const r = await fetch(S.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...d, package: pack, subject }) });
-      if (!r.ok) throw 0; form.reset(); $('#f-pack').value = 'other';
+      const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ name: d.name, business: d.business, email: d.email, phone: d.phone || 'Not given', interested_in: pack, message: d.message, _subject: subject, _template: 'table' }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || String(j.success) !== 'true') throw 0; form.reset(); $('#f-pack').value = 'other';
       showReady('Message sent', 'Thanks. We’ll reply to the email address you gave.', '');
     } catch (x) { showReady('That didn’t send', `Nothing has reached us yet. Send it from your email app, or copy it and write to ${S.email}.`, body); }
     b.disabled = false; b.textContent = 'Send message';
